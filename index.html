@@ -1,405 +1,1523 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sunil DC | Portfolio</title>
-    <meta name="description" content="Personal portfolio of Sunil DC, Software Developer">
-    <link href="./css/style.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.11.4/dist/gsap.min.js"></script>
-    <style>
-        /* Add the scrollbar customization CSS here */
-        ::-webkit-scrollbar {
-            width: 12px;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Sunil DC | Portfolio — Full Book of Works</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-        ::-webkit-scrollbar-track {
-            background-color: #efeaea;
-        }
+    :root {
+      --ink: #1a1510;
+      --ink-soft: #3d3428;
+      --ink-faint: #6b5e4e;
+      --paper: #faf6f0;
+      --paper-warm: #f3ede4;
+      --paper-mid: #ece5d9;
+      --spine: #d4c9b8;
+      --gold: #b8922a;
+      --gold-light: #e8c96a;
+      --accent: #8b3a2c;
+      --bg: #ccc4b6;
+    }
 
-        ::-webkit-scrollbar-thumb {
-            background-color: rgb(77, 10, 125);
-            border-radius: 10px;
-            border: 3px solid #d5d4d6;
-        }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      transition: background 0.4s ease;
+    }
 
-        ::-webkit-scrollbar-thumb:hover {
-            background-color: red;
-        }
-    </style>
-    <script src="https://cdn.tailwindcss.com"></script>
+    body.dark {
+      --ink: #ede6da;
+      --ink-soft: #c8bfb0;
+      --ink-faint: #8a8175;
+      --paper: #1c1916;
+      --paper-warm: #161310;
+      --paper-mid: #201d19;
+      --spine: #2e2924;
+      --gold: #d4a83a;
+      --gold-light: #e8c96a;
+      --accent: #c4614e;
+      --bg: #0e0c09;
+    }
+
+    /* ── BOOK SHELL ── */
+    .book-shell {
+      width: 96%;
+      max-width: 1500px;
+      height: 87vh;
+      min-height: 640px;
+      position: relative;
+      perspective: 1600px;
+      transform-style: preserve-3d;
+    }
+
+    /* ── LEFT PANEL (static) ── */
+    .left-panel {
+      position: absolute;
+      left: 0; top: 0;
+      width: 50%;
+      height: 100%;
+      background: var(--paper-warm);
+      border-radius: 10px 0 0 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 3rem 3rem 2.5rem;
+      z-index: 1;
+      border-right: 2px solid var(--spine);
+      transition: background 0.4s ease;
+    }
+
+    .left-panel::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 18px;
+      background: linear-gradient(to right, rgba(0,0,0,0.12), transparent);
+      border-radius: 10px 0 0 10px;
+      pointer-events: none;
+    }
+
+    /* decorative gold rule */
+    .left-panel .rule {
+      width: 56px;
+      height: 2px;
+      background: var(--gold);
+      margin: 1.2rem 0;
+      opacity: 0.7;
+    }
+
+    .portfolio-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 2rem;
+    }
+
+    .big-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 5.8rem;
+      line-height: 0.88;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .big-name span {
+      display: block;
+      color: var(--gold);
+    }
+
+    .tagline-bottom {
+      font-size: 0.82rem;
+      color: var(--ink-faint);
+      font-style: italic;
+      line-height: 1.65;
+      max-width: 280px;
+    }
+
+    /* decorative glyph bottom-left */
+    .left-glyph {
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      color: var(--gold);
+      opacity: 0.06;
+      position: absolute;
+      bottom: 1.5rem;
+      left: 2rem;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ── PAGES ── */
+    .page {
+      position: absolute;
+      width: 50%;
+      height: 100%;
+      top: 0; right: 0;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.645, 0.045, 0.355, 1.000);
+      border-left: 1px solid rgba(0,0,0,0.07);
+      box-shadow: -18px 0 40px -6px rgba(0,0,0,0.35);
+      border-radius: 0 10px 10px 0;
+    }
+    .page.flipped {
+      transform: rotateY(-180deg);
+      box-shadow: 18px 0 40px -6px rgba(0,0,0,0.25);
+    }
+
+    /* Lighting sheen overlay during 3D flip */
+    .page::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 0 10px 10px 0;
+      background: linear-gradient(to right, rgba(0,0,0,0.18) 0%, rgba(255,255,255,0.08) 40%, rgba(0,0,0,0.12) 100%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.42s ease;
+      z-index: 10;
+      backface-visibility: hidden;
+    }
+    .page.flipping::after { opacity: 1; }
+
+    /* Crease shadow at the spine during mid-flip */
+    .page-crease {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 30px;
+      height: 100%;
+      background: linear-gradient(to right, rgba(0,0,0,0.22), transparent);
+      border-radius: 0;
+      pointer-events: none;
+      z-index: 11;
+      opacity: 0;
+      transition: opacity 0.42s ease;
+      backface-visibility: hidden;
+    }
+    .page.flipping .page-crease { opacity: 1; }
+
+    .page-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      background: var(--paper);
+      border-radius: 0 10px 10px 0;
+      overflow-y: auto;
+      padding: 2.6rem 2.4rem 3rem;
+      transition: background 0.4s ease;
+      scrollbar-width: thin;
+      scrollbar-color: var(--spine) transparent;
+    }
+    /* Subtle inner gradient to give depth to the page face */
+    .page-face:not(.page-back-face)::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 0 10px 10px 0;
+      background: linear-gradient(to right, rgba(0,0,0,0.05) 0%, transparent 15%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .page-back-face {
+      transform: rotateY(180deg);
+      background: var(--paper-warm);
+    }
+    /* Back face inner gradient (mirrored) */
+    .page-back-face::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 0 10px 10px 0;
+      background: linear-gradient(to left, rgba(0,0,0,0.05) 0%, transparent 15%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* stacking */
+    .p-cover { z-index: 20; }
+    .p1 { z-index: 19; }
+    .p2 { z-index: 18; }
+    .p3 { z-index: 17; }
+    .p4 { z-index: 16; }
+    .p5 { z-index: 15; }
+    .p6 { z-index: 14; }
+
+    /* COVER face styling */
+    .cover-face {
+      background: var(--ink) !important;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* ── TYPOGRAPHY helpers ── */
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 0.9rem;
+    }
+
+    h2.page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      line-height: 1.08;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+    }
+
+    h2.page-title-lg {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      line-height: 1;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    p.body-text {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: var(--ink-soft);
+    }
+
+    .gold-rule {
+      width: 40px;
+      height: 2px;
+      background: var(--gold);
+      margin: 1rem 0;
+      opacity: 0.6;
+    }
+
+    /* ── SKILL ROWS ── */
+    .skill-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--spine);
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+    .skill-row .label { font-weight: 500; color: var(--ink); }
+    .skill-row .val { font-size: 0.82rem; color: var(--ink-faint); text-align: right; max-width: 58%; }
+
+    /* ── SKILL BARS ── */
+    .skill-bar-row { margin: 0.55rem 0; }
+    .skill-bar-row .sname {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 4px;
+      background: var(--paper-mid);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 4px;
+      transition: width 0.8s ease;
+    }
+
+    /* ── PROJECT CARD ── */
+    .proj-card {
+      border-top: 1.5px solid var(--spine);
+      padding-top: 1.3rem;
+      margin-top: 1.5rem;
+    }
+    .proj-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--ink);
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+    .proj-card .sub {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 0.6rem;
+    }
+    .proj-card .desc { font-size: 0.87rem; line-height: 1.7; color: var(--ink-soft); }
+    .proj-card .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 0.7rem;
+    }
+    .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      padding: 3px 9px;
+      border: 1px solid var(--spine);
+      border-radius: 30px;
+      color: var(--ink-faint);
+      letter-spacing: 0.05em;
+    }
+    .proj-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-top: 0.9rem;
+      border: 1px solid var(--spine);
+    }
+
+    /* ── EXPERIENCE BLOCKS ── */
+    .exp-block {
+      margin-bottom: 1.6rem;
+      padding-bottom: 1.3rem;
+      border-bottom: 1px solid var(--spine);
+    }
+    .exp-block:last-child { border-bottom: none; }
+    .exp-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 1px;
+    }
+    .exp-meta {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .exp-bullets {
+      list-style: none;
+      padding: 0;
+    }
+    .exp-bullets li {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      line-height: 1.65;
+      padding: 0.15rem 0 0.15rem 1.1rem;
+      position: relative;
+    }
+    .exp-bullets li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 0.75rem;
+    }
+
+    /* ── CONTACT LINKS ── */
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--spine);
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-item:hover { color: var(--gold); }
+    .contact-item .ci-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--ink-faint);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      min-width: 64px;
+    }
+
+    /* ── STAT PILLS ── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 1rem;
+    }
+    .stat-pill {
+      background: var(--paper-mid);
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+    }
+    .stat-pill .sv {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .stat-pill .sl {
+      font-size: 0.76rem;
+      color: var(--ink-faint);
+      margin-top: 1px;
+    }
+
+    /* ── QUOTE BOX ── */
+    .quote-box {
+      background: var(--paper-mid);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 6px 6px 0;
+      padding: 0.9rem 1.1rem;
+      margin-top: 1.2rem;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--ink-faint);
+      line-height: 1.65;
+    }
+
+    /* ── PAGE NUMBERS ── */
+    .pnum {
+      position: absolute;
+      bottom: 1.2rem;
+      right: 1.8rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--ink-faint);
+      opacity: 0.5;
+    }
+
+    /* ── LANG BADGES ── */
+    .lang-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.35rem 0.9rem;
+      border: 1px solid var(--spine);
+      border-radius: 30px;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      margin: 0.3rem 0.2rem;
+    }
+    .lang-badge .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .lang-badge .dot.d2 { opacity: 0.5; }
+    .lang-badge .dot.d3 { opacity: 0.28; }
+
+    /* ── INTEREST CHIPS ── */
+    .interest-chip {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      background: var(--paper-mid);
+      border-radius: 4px;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      margin: 0.25rem 0.15rem;
+      font-weight: 500;
+    }
+
+    /* ── COVER ELEMENTS ── */
+    .cover-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.7;
+      margin-bottom: 1.5rem;
+    }
+    .cover-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.5rem;
+      font-weight: 900;
+      line-height: 0.92;
+      color: #faf6f0;
+      letter-spacing: -0.02em;
+    }
+    .cover-h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .cover-sub {
+      color: rgba(250,246,240,0.55);
+      font-size: 0.87rem;
+      max-width: 260px;
+      line-height: 1.6;
+      margin-top: 1rem;
+    }
+    .cover-bottom {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 1rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: rgba(250,246,240,0.3);
+      letter-spacing: 0.2em;
+    }
+
+    /* ── EDUCATION BLOCK ── */
+    .edu-block {
+      display: flex;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--spine);
+      align-items: flex-start;
+    }
+    .edu-block:last-child { border-bottom: none; }
+    .edu-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--gold);
+      min-width: 56px;
+      padding-top: 2px;
+    }
+    .edu-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .edu-inst {
+      font-size: 0.82rem;
+      color: var(--ink-faint);
+    }
+
+    /* ── NAVIGATION CONTROL BAR ── */
+    .nav-wrap {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 0;
+      z-index: 500;
+      background: rgba(20,16,12,0.78);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255,240,210,0.13);
+      border-radius: 60px;
+      padding: 6px 8px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.05) inset;
+    }
+
+    /* Arrow buttons */
+    .nav-btn {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: rgba(243,237,228,0.7);
+      border: none;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+      flex-shrink: 0;
+    }
+    .nav-btn:hover {
+      background: rgba(184,146,42,0.22);
+      color: var(--gold-light, #e8c96a);
+      transform: scale(1.1);
+    }
+    .nav-btn:active { transform: scale(0.95); }
+    .nav-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+      transform: none;
+    }
+    .nav-btn svg { width: 18px; height: 18px; stroke-width: 2.2; }
+
+    /* Centre info block */
+    .nav-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 18px;
+      border-left: 1px solid rgba(255,240,210,0.1);
+      border-right: 1px solid rgba(255,240,210,0.1);
+      min-width: 130px;
+    }
+
+    /* Dot progress track */
+    .nav-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .nav-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(243,237,228,0.22);
+      transition: background 0.3s ease, transform 0.3s ease, width 0.3s ease;
+      flex-shrink: 0;
+    }
+    .nav-dot.active {
+      background: #e8c96a;
+      transform: scale(1.3);
+      width: 14px;
+      border-radius: 4px;
+    }
+
+    /* Page label */
+    .nav-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      color: rgba(243,237,228,0.38);
+      text-transform: uppercase;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    /* ── THEME TOGGLE ── */
+    .theme-btn {
+      position: fixed;
+      top: 22px;
+      right: 24px;
+      z-index: 600;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20,16,12,0.78);
+      color: rgba(243,237,228,0.85);
+      border: 1px solid rgba(255,240,210,0.14);
+      border-radius: 50%;
+      cursor: pointer;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.32);
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+    .theme-btn:hover {
+      background: rgba(184,146,42,0.22);
+      color: #e8c96a;
+      transform: rotate(20deg) scale(1.08);
+    }
+    body.dark .theme-btn { color: #e8c96a; }
+
+    /* ── SUMMARY BOX ── */
+    .summary-box {
+      background: linear-gradient(135deg, var(--paper-mid) 0%, var(--paper-warm) 100%);
+      border: 1.5px solid var(--spine);
+      border-radius: 10px;
+      padding: 1.2rem 1.4rem;
+      margin-top: 1.2rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      body { overflow-y: auto; height: auto; padding: 1.5rem 0 5rem; align-items: flex-start; }
+      .book-shell { height: auto; display: flex; flex-direction: column; perspective: none; gap: 12px; }
+      .left-panel, .page { position: relative; width: 100%; transform: none !important; border-radius: 12px; }
+      .page-back-face { display: none; }
+      .page.flipped .page-face:not(.page-back-face) { display: none; }
+      .page.flipped .page-back-face { display: block; transform: none; }
+      .page-face { position: relative; height: auto; min-height: 400px; }
+      .page { box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+      .left-panel { min-height: 280px; }
+    }
+  </style>
 </head>
-<body class="bg-gray-900 text-gray-100 font-sans">
-    <!-- Header -->
-    <header class="flex justify-between items-center mb-16">
-        <div class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600">
-            Sunil DC
-        </div>
-        <nav class="hidden md:block">
-            <ul class="flex space-x-8">
-                <li><a href="#about" class="hover:text-purple-400 transition">About</a></li>
-                <li><a href="#work" class="hover:text-purple-400 transition">Work</a></li>
-                <li><a href="#skills" class="hover:text-purple-400 transition">Skills</a></li>
-                <li><a href="#contact" class="hover:text-purple-400 transition">Contact</a></li>
-                <li><a href="Sunil_DC_CV.pdf" class="px-4 py-2 border border-purple-600 hover:bg-purple-900 rounded-md font-medium transition">Resume</a></li>
-            </ul>
-        </nav>
-        <button class="md:hidden" id="menu-toggle">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-        </button>
-        
-    </header>
-    <!-- Animated Background -->
-    <div class="fixed inset-0 -z-10 overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 opacity-90"></div>
-        <div id="particles-js" class="absolute inset-0"></div>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     SDC EDITORIAL PRELOADER — matches portfolio UI
+════════════════════════════════════════════════ -->
+<style>
+  #sdc-preloader {
+    position:fixed;inset:0;z-index:99999;background:#0e0c09;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    overflow:hidden;font-family:'DM Sans',sans-serif;
+    transition:opacity 0.9s cubic-bezier(0.4,0,0.2,1);
+  }
+  #sdc-preloader.fade-out{opacity:0;pointer-events:none;}
+  #sdc-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  #sdc-preloader::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse at 50% 50%,transparent 28%,rgba(14,12,9,.72) 65%,rgba(14,12,9,.97) 100%);
+    pointer-events:none;z-index:1;
+  }
+  .sdc-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:0;}
+  .sdc-eyebrow{
+    font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.38em;
+    text-transform:uppercase;color:rgba(184,146,42,.55);margin-bottom:1.6rem;
+    opacity:0;animation:plUp .6s .3s ease forwards;
+  }
+  .sdc-logo{
+    font-family:'Playfair Display',serif;font-size:6.5rem;font-weight:900;
+    line-height:.88;letter-spacing:-.02em;color:#faf6f0;text-align:center;
+    opacity:0;transform:translateY(20px);filter:blur(12px);
+    animation:plLogo 1s .5s cubic-bezier(.16,1,.3,1) forwards;
+    user-select:none;text-shadow:0 4px 28px rgba(0,0,0,.7);
+  }
+  .sdc-logo span{display:block;color:#b8922a;}
+  @keyframes plLogo{to{opacity:1;transform:none;filter:none;}}
+  .sdc-rule{
+    width:0;height:2px;background:#b8922a;opacity:.7;margin:1.2rem 0 1rem;
+    animation:plRule .7s 1.3s cubic-bezier(.16,1,.3,1) forwards;
+  }
+  @keyframes plRule{to{width:56px;}}
+  .sdc-subtitle{
+    font-size:.8rem;font-style:italic;letter-spacing:.05em;
+    color:rgba(250,246,240,.4);opacity:0;animation:plUp .6s 1.5s ease forwards;
+  }
+  .sdc-bar-section{
+    margin-top:3rem;width:280px;display:flex;flex-direction:column;gap:8px;
+    opacity:0;animation:plUp .5s 1.8s ease forwards;
+  }
+  .sdc-bar-track{width:100%;height:2px;background:rgba(255,255,255,.06);border-radius:2px;overflow:visible;position:relative;}
+  .sdc-bar-fill{
+    height:100%;width:0%;
+    background:linear-gradient(to right,#7a5e1a,#b8922a,#e8c96a);
+    border-radius:2px;position:relative;
+    box-shadow:0 0 10px rgba(184,146,42,.55);transition:width .05s linear;
+  }
+  .sdc-bar-fill::after{
+    content:'';position:absolute;right:-3px;top:50%;transform:translateY(-50%);
+    width:6px;height:6px;border-radius:50%;background:#e8c96a;
+    box-shadow:0 0 8px rgba(232,201,106,.9);
+  }
+  .sdc-bar-meta{display:flex;justify-content:space-between;align-items:center;}
+  .sdc-bar-label{
+    font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.22em;
+    text-transform:uppercase;color:rgba(250,246,240,.18);
+  }
+  .sdc-bar-pct{
+    font-family:'DM Mono',monospace;font-size:.72rem;color:#b8922a;
+    letter-spacing:.08em;text-shadow:0 0 8px rgba(184,146,42,.45);
+  }
+  .sdc-crafting{
+    position:absolute;bottom:48px;left:0;right:0;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    z-index:2;opacity:0;transform:translateY(8px);
+    transition:opacity .7s ease,transform .7s ease;
+  }
+  .sdc-crafting.show{opacity:1;transform:none;}
+  .sdc-crafting-text{
+    font-family:'Playfair Display',serif;font-style:italic;
+    font-size:1rem;color:rgba(250,246,240,.5);letter-spacing:.05em;
+  }
+  .sdc-crafting-sub{
+    font-family:'DM Mono',monospace;font-size:.56rem;
+    letter-spacing:.28em;text-transform:uppercase;color:rgba(184,146,42,.42);
+  }
+  .sdc-meta{
+    position:absolute;font-family:'DM Mono',monospace;font-size:.54rem;
+    letter-spacing:.14em;color:rgba(184,146,42,.22);z-index:2;line-height:1.9;
+  }
+  .sdc-meta.tl{top:28px;left:32px;}
+  .sdc-meta.tr{top:28px;right:32px;text-align:right;}
+  .sdc-meta.bl{bottom:28px;left:32px;}
+  .sdc-meta.br{bottom:28px;right:32px;text-align:right;}
+  @keyframes plUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+</style>
+
+
+<div id="sdc-preloader">
+  <canvas id="sdc-canvas"></canvas>
+  <div class="sdc-meta tl">Portfolio &middot; MMXXV<br>Handcrafted Folio</div>
+  <div class="sdc-meta tr">Sunil DC<br>Kathmandu, Nepal</div>
+  <div class="sdc-meta bl">Jr. Web Developer<br>Data Support Specialist</div>
+  <div class="sdc-meta br">Opening&hellip;<br>Please wait</div>
+  <div class="sdc-content">
+    <p class="sdc-eyebrow">&#x2726; Portfolio &middot; MMXXV</p>
+    <div class="sdc-logo">SUNIL<span>DC</span></div>
+    <div class="sdc-rule"></div>
+    <div class="sdc-subtitle">Junior Web Developer &amp; Data Support Specialist</div>
+    <div class="sdc-bar-section">
+      <div class="sdc-bar-track">
+        <div class="sdc-bar-fill" id="sdcBarFill"></div>
+      </div>
+      <div class="sdc-bar-meta">
+        <span class="sdc-bar-label">Loading portfolio</span>
+        <span class="sdc-bar-pct" id="sdcBarPct">0%</span>
+      </div>
     </div>
+  </div>
+  <div class="sdc-crafting" id="sdcCrafting">
+    <div class="sdc-crafting-text">Crafting Digital Experiences</div>
+    <div class="sdc-crafting-sub">Kirtipur-05, Kathmandu, Nepal</div>
+  </div>
+</div>
 
-    <!-- Main Container -->
-    <div class="container mx-auto px-4 py-12 max-w-6xl">
-        
+<script>
+(function(){
+  var cv=document.getElementById('sdc-canvas'),cx=cv.getContext('2d'),W,H,pts=[],raf;
+  function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  for(var i=0;i<70;i++){
+    var a=Math.random()*Math.PI*2,s=.12+Math.random()*.28;
+    pts.push({x:Math.random()*5000,y:Math.random()*5000,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:.5+Math.random()*1.1,al:.06+Math.random()*.28,t:Math.random()*6.28});
+  }
+  function draw(){
+    cx.clearRect(0,0,W,H);
+    pts.forEach(function(p){
+      p.x=((p.x+p.vx)%(W+10)+W+10)%(W+10);p.y=((p.y+p.vy)%(H+10)+H+10)%(H+10);p.t+=.022;
+      var a=p.al*(.65+.35*Math.sin(p.t));
+      cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle='hsla(40,68%,60%,'+a+')';cx.fill();
+    });
+    raf=requestAnimationFrame(draw);
+  }
+  draw();
+  var fill=document.getElementById('sdcBarFill'),pctEl=document.getElementById('sdcBarPct'),
+      crafting=document.getElementById('sdcCrafting'),loader=document.getElementById('sdc-preloader'),t0=null;
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+  function step(ts){
+    if(!t0)t0=ts;
+    var pct=Math.min(Math.round(ease(Math.min((ts-t0)/3000,1))*100),100);
+    fill.style.width=pct+'%';pctEl.textContent=pct+'%';
+    if(pct>=88)crafting.classList.add('show');
+    if(pct<100){requestAnimationFrame(step);return;}
+    setTimeout(function(){loader.classList.add('fade-out');setTimeout(function(){cancelAnimationFrame(raf);loader.style.display='none';},950);},800);
+  }
+  setTimeout(function(){requestAnimationFrame(step);},1900);
+})();
+</script>
+<!-- =============== END SDC PRELOADER =============== -->
 
-        <!-- Hero Section -->
-        <section class="mb-32">
-            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-                Hi, I'm <span class="text-purple-400">Sunil DC</span>
-            </h1>
-            <h2 class="text-2xl md:text-3xl text-gray-400 mb-8">
-                Innovative Software Developer,<br>
-                building web and mobile applications
-            </h2>
-            <div class="flex space-x-4">
-                <a href="#work" class="px-6 py-3 bg-purple-600 hover:bg-purple-700 rounded-md font-medium transition">View My Work</a>
-                <a href="#contact" class="px-6 py-3 border border-purple-600 hover:bg-purple-900 rounded-md font-medium transition">Contact Me</a>
-            </div>
-        </section>
 
-        <!-- About Section -->
-        <section id="about" class="mb-32">
-            <h2 class="text-3xl font-bold mb-8 relative inline-block">
-                <span class="relative z-10">About Me</span>
-                <span class="absolute bottom-0 left-0 w-full h-2 bg-purple-900 z-0 opacity-50"></span>
-            </h2>
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div>
-                    <p class="text-lg mb-6 leading-relaxed">
-                        I'm a passionate Software Developer with expertise in creating digital experiences. 
-                        I specialize in full-stack development and love tackling complex problems with elegant solutions.
-                    </p>
-                    <p class="text-lg mb-6 leading-relaxed">
-                        When I'm not coding, you can find me exploring new technologies or contributing to open-source projects. 
-                        I believe in continuous learning and staying at the forefront of technology trends.
-                    </p>
-                    <div class="flex space-x-4">
-                        <a href="#" class="text-purple-400 hover:text-purple-300 transition">
-                            <span class="sr-only">Twitter</span>
-                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path>
-                            </svg>
-                        </a>
-                        <a href="#" class="text-purple-400 hover:text-purple-300 transition">
-                            <span class="sr-only">GitHub</span>
-                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
-                                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
-                            </svg>
-                        </a>
-                        <a href="#" class="text-purple-400 hover:text-purple-300 transition">
-                            <span class="sr-only">LinkedIn</span>
-                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-                <div class="relative">
-                    <div class="absolute -inset-4 border-2 border-purple-500 rounded-lg rotate-3 opacity-50"></div>
-                    <img src="assets/images/profile.JPG" alt="Sunil DC" class="relative z-10 w-full h-auto rounded-lg">
-                </div>
-            </div>
-        </section>
 
-        <!-- Work Section -->
-        <section id="work" class="mb-32">
-            <h2 class="text-3xl font-bold mb-8 relative inline-block">
-                <span class="relative z-10">My Work</span>
-                <span class="absolute bottom-0 left-0 w-full h-2 bg-purple-900 z-0 opacity-50"></span>
-            </h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <!-- Project 1 -->
-                <div class="bg-gray-800 rounded-lg overflow-hidden hover:shadow-lg hover:shadow-purple-900/30 transition">
-                    <div class="h-48 bg-gray-700 overflow-hidden">
-                        <img src="assets/images/project1.jpg" alt="Project 1" class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">E-Commerce Platform</h3>
-                        <p class="text-gray-400 mb-4">A full-featured e-commerce solution with React frontend and Node.js backend.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-2 py-1 bg-gray-700 rounded-md text-sm">React</span>
-                            <span class="px-2 py-1 bg-gray-700 rounded-md text-sm">Node.js</span>
-                            <span class="px-2 py-1 bg-gray-700 rounded-md text-sm">MongoDB</span>
-                        </div>
-                        <div class="flex space-x-4">
-                            <a href="#" class="text-purple-400 hover:text-purple-300 transition">View Live</a>
-                            <a href="#" class="text-purple-400 hover:text-purple-300 transition">GitHub</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Project 2 -->
-                <div class="bg-gray-800 rounded-lg overflow-hidden hover:shadow-lg hover:shadow-purple-900/30 transition">
-                    <div class="h-48 bg-gray-700 overflow-hidden">
-                        <img src="assets/images/project2.jpg" alt="Project 2" class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2">Portfolio</h3>
-                        <p class="text-gray-400 mb-4">A productivity application with real-time collaboration features.</p>
-                        <div class="flex flex-wrap gap-2 mb-4">
-                            <span class="px-2 py-1 bg-gray-700 rounded-md text-sm">Vue.js</span>
-                            <span class="px-2 py-1 bg-gray-700 rounded-md text-sm">Firebase</span>
-                            <span class="px-2 py-1 bg-gray-700 rounded-md text-sm">Tailwind</span>
-                        </div>
-                        <div class="flex space-x-4">
-                            <a href="#" class="text-purple-400 hover:text-purple-300 transition">View Live</a>
-                            <a href="#" class="text-purple-400 hover:text-purple-300 transition">GitHub</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- Skills Section -->
-        <section id="skills" class="mb-32">
-            <h2 class="text-3xl font-bold mb-8 relative inline-block">
-                <span class="relative z-10">Skills & Technologies</span>
-                <span class="absolute bottom-0 left-0 w-full h-2 bg-purple-900 z-0 opacity-50"></span>
-            </h2>
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Frontend -->
-                <div class="bg-gray-800 p-6 rounded-lg">
-                    <h3 class="text-xl font-bold mb-4 text-purple-400">Frontend</h3>
-                    <ul class="space-y-2">
-                        <li class="flex items-center">
-                            <svg class="h-5 w-5 text-purple-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                            HTML5 / CSS3
-                        </li>
-                        <li class="flex items-center">
-                            <svg class="h-5 w-5 text-purple-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                            JavaScript (ES6+)
-                        </li>
-                        <li class="flex items-center">
-                            <svg class="h-5 w-5 text-purple-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                            React.js
-                        </li>
-                        <li class="flex items-center">
-                            <svg class="h-5 w-5 text-purple-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                            Vue.js
-                        </li>
-                        <li class="flex items-center">
-                            <svg class="h-5 w-5 text-purple-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                            Tailwind CSS
-                        </li>
-                    </ul>
-                </div>
-                
-                <!-- Backend -->
-                <div class="bg-gray-800 p-6 rounded-lg">
-                    <h3 class="text-xl font-bold mb-4 text-purple-400">Backend</h3>
-                    <ul class="space-y-2">
-                        <li class="flex items-center">
-                            <svg class="h-5 w-5 text-purple-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                            Node.js
-                        </li>
-                        <li class="flex items-center">
-                            <svg class="h-5 w-5 text-purple-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                            Express
-                        </li>
-                        <li class="flex items-center">
-                            <svg class="h-5 w-5 text-purple-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                            MongoDB
-                        </li>
-                        <li class="flex items-center">
-                            <svg class="h-5 w-5 text-purple-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                            REST APIs
-                        </li>
-                        <li class="flex items-center">
-                            <svg class="h-5 w-5 text-purple-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                            GraphQL
-                        </li>
-                    </ul>
-                </div>
-                
-                <!-- Tools -->
-                <div class="bg-gray-800 p-6 rounded-lg">
-                    <h3 class="text-xl font-bold mb-4 text-purple-400">Tools & Other</h3>
-                    <ul class="space-y-2">
-                        <li class="flex items-center">
-                            <svg class="h-5 w-5 text-purple-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                            Git / GitHub
-                        </li>
-                        <li class="flex items-center">
-                            <svg class="h-5 w-5 text-purple-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                            Docker
-                        </li>
-                        <li class="flex items-center">
-                            <svg class="h-5 w-5 text-purple-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                            AWS
-                        </li>
-                        <li class="flex items-center">
-                            <svg class="h-5 w-5 text-purple-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                            CI/CD
-                        </li>
-                        <li class="flex items-center">
-                            <svg class="h-5 w-5 text-purple-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                            Agile Methodologies
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
+<!-- Theme toggle: circular icon button -->
+<button class="theme-btn" id="themeBtn" title="Toggle theme">
+  <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5"/>
+    <line x1="12" y1="1" x2="12" y2="3"/>
+    <line x1="12" y1="21" x2="12" y2="23"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+    <line x1="1" y1="12" x2="3" y2="12"/>
+    <line x1="21" y1="12" x2="23" y2="12"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+  </svg>
+</button>
 
-        <!-- Contact Section -->
-        <section id="contact" class="mb-16">
-            <h2 class="text-3xl font-bold mb-8 relative inline-block">
-                <span class="relative z-10">Get In Touch</span>
-                <span class="absolute bottom-0 left-0 w-full h-2 bg-purple-900 z-0 opacity-50"></span>
-            </h2>
-            <div class="grid md:grid-cols-2 gap-12">
-                <div>
-                    <p class="text-lg mb-8 leading-relaxed">
-                        I'm currently looking for new opportunities. Whether you have a question or just want to say hi, 
-                        I'll do my best to get back to you!
-                    </p>
-                    <div class="space-y-4">
-                        <div class="flex items-center">
-                            <svg class="h-6 w-6 text-purple-400 mr-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                            </svg>
-                            <span>d.csunil09@gmail.com</span>
-                        </div>
-                        <div class="flex items-center">
-                            <svg class="h-6 w-6 text-purple-400 mr-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                            </svg>
-                            <span>+977 985958204</span>
-                        </div>
-                        <div class="flex items-center">
-                            <svg class="h-6 w-6 text-purple-400 mr-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
-                            <span>Kathmandu, Nepal</span>
-                        </div>
-                    </div>
-                </div>
-                <form class="space-y-6">
-                    <div>
-                        <label for="name" class="block mb-2">Your Name</label>
-                        <input type="text" id="name" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    </div>
-                    <div>
-                        <label for="email" class="block mb-2">Your Email</label>
-                        <input type="email" id="email" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
-                    </div>
-                    <div>
-                        <label for="message" class="block mb-2">Your Message</label>
-                        <textarea id="message" rows="4" class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"></textarea>
-                    </div>
-                    <button type="submit" class="px-6 py-3 bg-purple-600 hover:bg-purple-700 rounded-md font-medium transition">Send Message</button>
-                </form>
-            </div>
-        </section>
+<div class="book-shell" id="book">
 
-        <!-- Footer -->
-        <footer class="border-t border-gray-800 pt-8 mt-16">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <div class="mb-4 md:mb-0">
-                    <div class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-600">
-                        Sunil DC
-                    </div>
-                </div>
-                <div class="flex space-x-6">
-                    <a href="#" class="text-gray-400 hover:text-purple-400 transition">
-                        <span class="sr-only">Twitter</span>
-                        <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path>
-                        </svg>
-                    </a>
-                    <a href="#" class="text-gray-400 hover:text-purple-400 transition">
-                        <span class="sr-only">GitHub</span>
-                        <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
-                        </svg>
-                    </a>
-                    <a href="#" class="text-gray-400 hover:text-purple-400 transition">
-                        <span class="sr-only">LinkedIn</span>
-                        <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-            <div class="mt-8 text-center text-gray-500 text-sm">
-                <p>© <span id="year"></span>                    Sunil DC. All rights reserved.</p>
-            </div>
-        </footer>
+  <!-- ═══ LEFT STATIC PANEL ═══ -->
+  <div class="left-panel">
+    <div>
+      <p class="portfolio-label">✦ Portfolio · MMXXV</p>
+      <h1 class="big-name">
+        SUNIL<br><span>DC</span>
+      </h1>
+      <div class="rule"></div>
+      <p style="font-size:0.82rem;color:var(--ink-faint);letter-spacing:0.06em;">Junior Web Developer<br>Data Support Specialist</p>
     </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="fixed inset-0 bg-gray-900 z-50 hidden">
-        <div class="flex justify-end p-6">
-            <button id="menu-close" class="text-gray-400 hover:text-white">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
-        </div>
-        <div class="flex flex-col items-center justify-center h-full">
-            <ul class="space-y-8 text-center">
-                <li><a href="#about" class="text-3xl font-medium hover:text-purple-400 transition">About</a></li>
-                <li><a href="#work" class="text-3xl font-medium hover:text-purple-400 transition">Work</a></li>
-                <li><a href="#skills" class="text-3xl font-medium hover:text-purple-400 transition">Skills</a></li>
-                <li><a href="#contact" class="text-3xl font-medium hover:text-purple-400 transition">Contact</a></li>
-                <li><a href="#" class="text-3xl font-medium hover:text-purple-400 transition">Resume</a></li>
-            </ul>
-        </div>
+    <div>
+      <p class="tagline-bottom">
+        "Where code becomes narrative — crafting digital connections from Kathmandu to the world."
+      </p>
+      <div style="margin-top:1.2rem;font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--ink-faint);letter-spacing:0.1em;opacity:0.6;">
+        Kirtipur-05, Kathmandu, Nepal
+      </div>
     </div>
+    <div class="left-glyph">S</div>
+  </div>
 
-    <script src="./js/script.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-   
-      </script>      
+  <!-- ═══ COVER PAGE ═══ -->
+  <div class="page p-cover" id="pCover">
+    <div class="page-crease"></div>
+    <div class="page-face cover-face">
+      <div>
+        <p class="cover-eyebrow">handcrafted folio · 2025</p>
+        <h1 class="cover-h1">
+          DIGITAL<br><em>STORIES</em><br>&amp; CODE
+        </h1>
+        <p class="cover-sub">Matrimonial platforms · Hospital systems · Fashion commerce · Interactive experiences</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:1.5rem 0;">
+        <span style="font-family:'DM Mono',monospace;font-size:0.7rem;padding:4px 12px;border:1px solid rgba(255,255,255,0.12);border-radius:30px;color:rgba(250,246,240,0.5);">Django</span>
+        <span style="font-family:'DM Mono',monospace;font-size:0.7rem;padding:4px 12px;border:1px solid rgba(255,255,255,0.12);border-radius:30px;color:rgba(250,246,240,0.5);">Python</span>
+        <span style="font-family:'DM Mono',monospace;font-size:0.7rem;padding:4px 12px;border:1px solid rgba(255,255,255,0.12);border-radius:30px;color:rgba(250,246,240,0.5);">React</span>
+        <span style="font-family:'DM Mono',monospace;font-size:0.7rem;padding:4px 12px;border:1px solid rgba(255,255,255,0.12);border-radius:30px;color:rgba(250,246,240,0.5);">PHP</span>
+        <span style="font-family:'DM Mono',monospace;font-size:0.7rem;padding:4px 12px;border:1px solid rgba(255,255,255,0.12);border-radius:30px;color:rgba(250,246,240,0.5);">Tailwind</span>
+      </div>
+      <div class="cover-bottom">
+        SUNIL DC · d.csunil09@gmail.com · sunildc.com.np
+      </div>
+      <div class="pnum" style="color:rgba(250,246,240,0.25);">cover</div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE 1 ═══ front: About/Summary | back: Skills -->
+  <div class="page p1" id="p1">
+    <div class="page-crease"></div>
+    <div class="page-face">
+      <p class="section-label">profile · about</p>
+      <h2 class="page-title-lg">Building<br>meaningful<br>connections</h2>
+      <div class="gold-rule"></div>
+      <div class="summary-box">
+        <p class="body-text" style="font-size:0.88rem;">
+          Motivated Web Developer with practical experience building responsive web applications and managing operational data workflows. Proficient in <strong style="color:var(--ink)">HTML, CSS, JavaScript, Python, Django, and PHP</strong>. Passionate about robotics, automation, and intelligent systems.
+        </p>
+      </div>
+      <div style="margin-top:1.4rem;">
+        <p class="section-label" style="margin-bottom:0.5rem;">based in</p>
+        <p style="font-size:0.9rem;color:var(--ink-soft);">Kirtipur-05, Kathmandu, Nepal</p>
+        <p style="font-size:0.85rem;color:var(--ink-faint);margin-top:2px;">+977 9865958204</p>
+      </div>
+      <div style="margin-top:1.4rem;">
+        <p class="section-label" style="margin-bottom:0.6rem;">education</p>
+        <div class="edu-block">
+          <span class="edu-year">In Progress</span>
+          <div>
+            <div class="edu-name">Bachelor of Computer Application (BCA)</div>
+            <div class="edu-inst">Ganeshman Singh Multiple College, Kalanki · Tribhuvan University</div>
+          </div>
+        </div>
+        <div class="edu-block">
+          <span class="edu-year">2018</span>
+          <div>
+            <div class="edu-name">Intermediate — Science</div>
+            <div class="edu-inst">The Times International School</div>
+          </div>
+        </div>
+      </div>
+      <div class="pnum">01</div>
+    </div>
+    <div class="page-face page-back-face">
+      <p class="section-label">toolkit · skills</p>
+      <h2 class="page-title">Core technologies</h2>
+      <div class="gold-rule"></div>
+
+      <div style="margin-top:0.5rem;">
+        <div class="skill-bar-row">
+          <div class="sname"><span>HTML &amp; CSS</span><span style="color:var(--gold)">90%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="sname"><span>Tailwind CSS</span><span style="color:var(--gold)">85%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="sname"><span>JavaScript</span><span style="color:var(--gold)">72%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:72%"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="sname"><span>Python &amp; Django</span><span style="color:var(--gold)">78%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="sname"><span>PHP</span><span style="color:var(--gold)">65%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="sname"><span>Java (OOP)</span><span style="color:var(--gold)">55%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:55%"></div></div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.4rem;">
+        <div class="skill-row">
+          <span class="label">Frontend</span>
+          <span class="val">React, Vue, Tailwind, GSAP</span>
+        </div>
+        <div class="skill-row">
+          <span class="label">Backend</span>
+          <span class="val">Django, Node.js, PHP, Laravel</span>
+        </div>
+        <div class="skill-row">
+          <span class="label">Database</span>
+          <span class="val">MySQL, MongoDB, Firebase</span>
+        </div>
+        <div class="skill-row">
+          <span class="label">Tools</span>
+          <span class="val">Git, GitHub, VS Code</span>
+        </div>
+        <div class="skill-row">
+          <span class="label">Payments</span>
+          <span class="val">eSewa, Khalti</span>
+        </div>
+      </div>
+      <div class="pnum">02</div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE 2 ═══ front: Work Experience | back: Experience continued -->
+  <div class="page p2" id="p2">
+    <div class="page-crease"></div>
+    <div class="page-face">
+      <p class="section-label">work experience</p>
+      <h2 class="page-title">Professional<br>journey</h2>
+      <div class="gold-rule"></div>
+
+      <div style="margin-top:1.2rem;">
+        <div class="exp-block">
+          <div class="exp-title">Data Executive Supporter</div>
+          <div class="exp-meta">Logctive Solutions · Jan 2024 – Dec 2024</div>
+          <ul class="exp-bullets">
+            <li>Managed and validated large volumes of operational data to support business workflows and reporting.</li>
+            <li>Collaborated with teams to maintain data accuracy and optimised entry processes to reduce manual effort.</li>
+            <li>Prepared regular data summaries and reports to assist team leads in performance tracking.</li>
+          </ul>
+        </div>
+
+        <div class="exp-block">
+          <div class="exp-title">Fiber Technician</div>
+          <div class="exp-meta">Dish Media Network · 2021 – 2022</div>
+          <ul class="exp-bullets">
+            <li>Installed, configured, and maintained fiber optic infrastructure for residential and commercial clients.</li>
+            <li>Diagnosed network faults and coordinated with field teams for upgrades and accurate record-keeping.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:1rem;">
+        <p class="section-label" style="margin-bottom:0.6rem;">languages</p>
+        <div>
+          <div class="lang-badge"><span class="dot"></span> Nepali <span style="font-size:0.74rem;color:var(--ink-faint);">Native</span></div>
+          <div class="lang-badge"><span class="dot d2"></span> English <span style="font-size:0.74rem;color:var(--ink-faint);">Professional</span></div>
+          <div class="lang-badge"><span class="dot d3"></span> Hindi <span style="font-size:0.74rem;color:var(--ink-faint);">Good</span></div>
+        </div>
+      </div>
+
+      <div class="pnum">03</div>
+    </div>
+    <div class="page-face page-back-face">
+      <p class="section-label">interests · goals</p>
+      <h2 class="page-title">What drives me</h2>
+      <div class="gold-rule"></div>
+
+      <p class="body-text" style="margin-top:0.8rem;">
+        Seeking an opportunity as a <strong style="color:var(--ink)">Python Django Developer and Data Analyst</strong> 
+        to contribute to real-world web applications and data-driven solutions through backend development, API integration, database management, and data analysis while growing as a backend and full-stack professional.
+      </p>
+      <div style="margin-top:1.3rem;">
+        <p class="section-label" style="margin-bottom:0.6rem;">areas of interest</p>
+        <div>
+          <span class="interest-chip">🐍 Python Development</span>
+          <span class="interest-chip">🌐 Django Web Development</span>
+          <span class="interest-chip">📊 Data Analysis</span>
+          <span class="interest-chip">🌐 Web Development</span>
+          <span class="interest-chip">📐 UI/UX Design</span>
+          <span class="interest-chip">🔬 STEM Education</span>
+          <span class="interest-chip">⚡ Open Source</span>
+          <span class="interest-chip">📚 Continuous Learning</span>
+        </div>
+      </div>
+
+      <div style="margin-top:1.6rem;">
+        <p class="section-label" style="margin-bottom:0.6rem;">quick stats</p>
+        <div class="stat-grid">
+          <div class="stat-pill">
+            <div class="sv">3+</div>
+            <div class="sl">Major Projects</div>
+          </div>
+          <div class="stat-pill">
+            <div class="sv">2</div>
+            <div class="sl">Years Experience</div>
+          </div>
+          <div class="stat-pill">
+            <div class="sv">6+</div>
+            <div class="sl">Technologies</div>
+          </div>
+          <div class="stat-pill">
+            <div class="sv">1</div>
+            <div class="sl">Live Product</div>
+          </div>
+        </div>
+      </div>
+      <div class="pnum">04</div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE 3 ═══ front: Hospital Management System | back: Personal Portfolio -->
+  <div class="page p3" id="p3">
+    <div class="page-crease"></div>
+    <div class="page-face">
+      <p class="section-label">project · 01</p>
+      <h2 class="page-title-lg">Hospital<br>Management<br>System</h2>
+      <div class="gold-rule"></div>
+      <img src="https://placehold.co/800x220/1c2b3a/7ec8e3?text=Hospital+Management+System" alt="Hospital Management System preview" class="proj-img" style="margin-bottom:0.9rem;">
+      <div class="tags" style="margin-top:0.5rem;">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span>
+      </div>
+      <p class="body-text" style="margin-top:1rem;">
+        Full-featured web application to digitise clinic operations — appointments, medical records, doctor dashboard, admin panel, and responsive UI across all devices.
+      </p>
+      <div style="margin-top:1.3rem;">
+        <div class="exp-block" style="margin-bottom:0.8rem;padding-bottom:0.8rem;">
+          <div class="exp-title" style="font-size:0.95rem;">Appointment Module</div>
+          <p style="font-size:0.83rem;color:var(--ink-faint);line-height:1.6;margin-top:2px;">Online booking with real-time doctor schedule management.</p>
+        </div>
+        <div class="exp-block" style="margin-bottom:0.8rem;padding-bottom:0.8rem;">
+          <div class="exp-title" style="font-size:0.95rem;">Medical Records</div>
+          <p style="font-size:0.83rem;color:var(--ink-faint);line-height:1.6;margin-top:2px;">Secure storage and retrieval of patient histories and prescriptions.</p>
+        </div>
+        <div class="exp-block" style="border-bottom:none;margin-bottom:0;padding-bottom:0;">
+          <div class="exp-title" style="font-size:0.95rem;">Admin Panel</div>
+          <p style="font-size:0.83rem;color:var(--ink-faint);line-height:1.6;margin-top:2px;">Centralised user and resource management with performance reporting.</p>
+        </div>
+      </div>
+      <div class="pnum">05</div>
+    </div>
+    <div class="page-face page-back-face">
+      <p class="section-label">project · 02</p>
+      <h2 class="page-title">Personal<br>Portfolio</h2>
+      <div class="gold-rule"></div>
+      <div class="tags" style="margin-top:0.5rem;">
+        <span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">Tailwind CSS</span>
+      </div>
+      <p class="body-text" style="margin-top:1rem;">
+        Responsive portfolio live at <strong style="color:var(--gold)">sunildc.com.np</strong> — project showcase, skills section, contact form, and mobile-first design built with Tailwind CSS.
+      </p>
+      <div class="quote-box">
+        "A developer's portfolio is their most honest product — every pixel a decision, every line a statement."
+      </div>
+      <div style="margin-top:1.5rem;">
+        <p class="section-label" style="margin-bottom:0.6rem;">highlights</p>
+        <div class="stat-grid">
+          <div class="stat-pill">
+            <div class="sv" style="font-size:1.3rem;">Live</div>
+            <div class="sl">sunildc.com.np</div>
+          </div>
+          <div class="stat-pill">
+            <div class="sv" style="font-size:1.3rem;">Mobile</div>
+            <div class="sl">First Design</div>
+          </div>
+          <div class="stat-pill">
+            <div class="sv" style="font-size:1.3rem;">Fast</div>
+            <div class="sl">Tailwind Build</div>
+          </div>
+          <div class="stat-pill">
+            <div class="sv" style="font-size:1.3rem;">Clean</div>
+            <div class="sl">UI/UX</div>
+          </div>
+        </div>
+      </div>
+      <div class="pnum">06</div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE 4 ═══ front: Bihe.com | back: Bihe features -->
+  <div class="page p4" id="p4">
+    <div class="page-crease"></div>
+    <div class="page-face">
+      <p class="section-label">featured project · 03</p>
+      <h2 class="page-title-lg">बिहे.com</h2>
+      <p style="font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;">Matrimonial Network · BCA Final Year</p>
+      <div class="gold-rule"></div>
+      <div class="tags" style="margin-top:0.5rem;">
+        <span class="tag">Python</span><span class="tag">Django</span><span class="tag">Tailwind</span><span class="tag">eSewa</span><span class="tag">Khalti</span>
+      </div>
+      <p class="body-text" style="margin-top:1rem;">
+        Django-based matrimonial platform built for the Nepali community with a freemium model, eSewa/Khalti payment integrations, and intelligent matchmaking algorithms. BCA 6th semester capstone project.
+      </p>
+      <div style="margin-top:1.2rem;">
+        <img src="https://placehold.co/800x340/2c241e/e8c96a?text=Bihé.com+·+Matrimonial+Platform" alt="Bihe.com preview" class="proj-img">
+      </div>
+      <div style="margin-top:0.8rem;text-align:right;">
+        <a href="#" style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.12em;color:var(--gold);text-decoration:none;opacity:0.8;">turn page for features →</a>
+      </div>
+      <div class="pnum">07</div>
+    </div>
+    <div class="page-face page-back-face">
+      <p class="section-label">बिहे.com · milestones</p>
+      <h2 class="page-title">Key features</h2>
+      <div class="gold-rule"></div>
+      <ul class="exp-bullets" style="margin-top:1rem;">
+        <li>AI-based partner suggestions with weighted compatibility scoring</li>
+        <li>End-to-end encrypted messaging and chat system</li>
+        <li>eSewa &amp; Khalti payment gateway integration (freemium model)</li>
+        <li>Profile verification badges and admin verification panel</li>
+        <li>Premium subscription management &amp; PremiumRequest model</li>
+        <li>PaymentTransaction tracking and analytics</li>
+        <li>Family dashboard &amp; event planning tools</li>
+        <li>Admin analytics, moderation &amp; control panel</li>
+        <li>Shaadi.com-inspired UI: crimson/maroon palette, Poppins font</li>
+      </ul>
+      <div class="quote-box" style="margin-top:1.4rem;">
+        "Bihé redefined digital matchmaking for our community — bringing trust, tradition, and technology together."
+      </div>
+      <div class="pnum">08</div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE 5 ═══ front: SDC Mynt Fashion | back: SDC stats -->
+  <div class="page p5" id="p5">
+    <div class="page-crease"></div>
+    <div class="page-face">
+      <p class="section-label">project · 04</p>
+      <h2 class="page-title-lg">SDC Mynt</h2>
+      <p style="font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;">Fashion E-commerce · Everyday Collection 2025</p>
+      <div class="gold-rule"></div>
+      <div class="tags" style="margin-top:0.5rem;">
+        <span class="tag">Vue 3</span><span class="tag">Pinia</span><span class="tag">Firebase</span><span class="tag">Tailwind</span><span class="tag">GSAP</span>
+      </div>
+      <p class="body-text" style="margin-top:1rem;">
+        Curated fashion marketplace featuring heels, luxury wallets, smartwatches &amp; designer rings. Flash sales, category filtering, and mobile-first experience. Live at <strong style="color:var(--gold)">sdcmynt.netlify.app</strong>
+      </p>
+      <div style="margin-top:1rem;">
+        <img src="https://placehold.co/800x340/2b2620/e8c96a?text=SDC+Mynt+·+Fashion+Collection+2025" alt="SDC Mynt preview" class="proj-img">
+      </div>
+      <div class="pnum">09</div>
+    </div>
+    <div class="page-face page-back-face">
+      <p class="section-label">sdc mynt · highlights</p>
+      <h2 class="page-title">Platform stats</h2>
+      <div class="gold-rule"></div>
+      <div class="stat-grid" style="margin-top:1rem;">
+        <div class="stat-pill"><div class="sv">15+</div><div class="sl">Categories</div></div>
+        <div class="stat-pill"><div class="sv">30%</div><div class="sl">Avg. Conversions</div></div>
+        <div class="stat-pill"><div class="sv">PWA</div><div class="sl">Mobile Ready</div></div>
+        <div class="stat-pill"><div class="sv">45%</div><div class="sl">Revenue Uplift</div></div>
+      </div>
+      <div style="margin-top:1.4rem;">
+        <div class="skill-row"><span class="label">Featured Products</span><span class="val">Heels · Wallets · Smartwatches · Rings</span></div>
+        <div class="skill-row"><span class="label">Sale Type</span><span class="val">Flash Sales · Weekly Drops</span></div>
+        <div class="skill-row"><span class="label">Hosting</span><span class="val">Netlify</span></div>
+        <div class="skill-row"><span class="label">State Management</span><span class="val">Pinia (Vue 3)</span></div>
+        <div class="skill-row"><span class="label">Animations</span><span class="val">GSAP</span></div>
+      </div>
+      <div class="quote-box" style="margin-top:1.2rem;">
+        "The Everyday Collection 2025 boosted our online revenue by 45%." — Brand partner
+      </div>
+      <div class="pnum">10</div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE 6 ═══ front: Contact | back: Colophon -->
+  <div class="page p6" id="p6">
+    <div class="page-crease"></div>
+    <div class="page-face">
+      <p class="section-label">connect · reach out</p>
+      <h2 class="page-title-lg">Let's build<br>together</h2>
+      <div class="gold-rule"></div>
+      <p class="body-text" style="margin-top:0.6rem;margin-bottom:1.4rem;">
+        Open for freelance work, collaborations, matrimonial platforms, hospital systems, fashion marketplaces, or any meaningful digital story.
+      </p>
+
+      <a href="mailto:d.csunil09@gmail.com" class="contact-item" id="linkEmail">
+        <span class="ci-label">✉ email</span>
+        <span>d.csunil09@gmail.com</span>
+      </a>
+      <a href="tel:+9779865958204" class="contact-item" id="linkPhone">
+        <span class="ci-label">📞 phone</span>
+        <span>+977 9865958204</span>
+      </a>
+      <a href="https://sunildc.com.np" target="_blank" rel="noopener" class="contact-item" id="linkWeb">
+        <span class="ci-label">🌐 web</span>
+        <span>sunildc.com.np ↗</span>
+      </a>
+      <a href="https://linkedin.com/in/sunil-dc" target="_blank" rel="noopener" class="contact-item" id="linkLinkedIn">
+        <span class="ci-label">💼 linkedin</span>
+        <span>linkedin.com/in/sunil-dc ↗</span>
+      </a>
+      <a href="https://github.com/Sunil9DC" target="_blank" rel="noopener" class="contact-item" id="linkGitHub">
+        <span class="ci-label">🐙 github</span>
+        <span>github.com/Sunil9DC ↗</span>
+      </a>
+      <a href="https://www.facebook.com/sunil.dc" target="_blank" rel="noopener" class="contact-item" id="linkFacebook">
+        <span class="ci-label">📘 facebook</span>
+        <span>facebook.com/sunil.dc ↗</span>
+      </a>
+      <a href="https://www.instagram.com/sunil_dc" target="_blank" rel="noopener" class="contact-item" id="linkInstagram">
+        <span class="ci-label">📷 instagram</span>
+        <span>instagram.com/sunil_dc ↗</span>
+      </a>
+      <a href="https://sdcmynt.netlify.app/" target="_blank" rel="noopener" class="contact-item" id="linkLive">
+        <span class="ci-label">🚀 live</span>
+        <span>SDC Mynt Fashion ↗</span>
+      </a>
+      <div class="pnum">11</div>
+    </div>
+    <div class="page-face page-back-face">
+      <p class="section-label">colophon</p>
+      <h2 class="page-title">End of folio</h2>
+      <div class="gold-rule"></div>
+      <p class="body-text" style="margin-top:1.2rem;">
+        Designed with restraint. Book UI crafted in pure HTML &amp; CSS with 3D CSS perspective transforms. Typography: Playfair Display + DM Sans + DM Mono. All projects are original works by Sunil DC.
+      </p>
+      <div style="margin-top:1.4rem;">
+        <div class="skill-row"><span class="label">Location</span><span class="val">Kirtipur-05, Kathmandu, Nepal</span></div>
+        <div class="skill-row"><span class="label">Degree</span><span class="val">BCA · Tribhuvan University</span></div>
+        <div class="skill-row"><span class="label">Status</span><span class="val">Open to Onsite / Remote jobs</span></div>
+        <div class="skill-row"><span class="label">Availability</span><span class="val">Full-time / Part-time</span></div>
+      </div>
+      <div style="margin-top:1.8rem;border-top:1px solid var(--spine);padding-top:1.2rem;">
+        <p style="font-family:'DM Mono',monospace;font-size:0.68rem;color:var(--ink-faint);letter-spacing:0.12em;">© 2025 Sunil DC · All code &amp; concepts</p>
+      </div>
+      <div class="pnum">12</div>
+    </div>
+  </div>
+
+</div><!-- /book-shell -->
+
+<!-- Navigation Control Bar -->
+<div class="nav-wrap" role="navigation" aria-label="Page navigation">
+
+  <!-- Prev button -->
+  <button class="nav-btn" id="prevBtn" aria-label="Previous page" title="Previous page">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"/>
+    </svg>
+  </button>
+
+  <!-- Centre: dots + label -->
+  <div class="nav-center">
+    <div class="nav-dots" id="navDots"></div>
+    <div class="nav-label" id="pageIndicator">cover</div>
+  </div>
+
+  <!-- Next button -->
+  <button class="nav-btn" id="nextBtn" aria-label="Next page" title="Next page">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"/>
+    </svg>
+  </button>
+
+</div>
+
+<script>
+(function(){
+  const pages = document.querySelectorAll('.page:not(.p-cover)');
+  const cover = document.querySelector('.p-cover');
+  const totalPages = pages.length; // 6 pages
+  let flipped = 0;
+  let isAnimating = false;
+  const FLIP_DURATION = 850; // ms — must match CSS transition duration
+
+  const pageLabels = ['cover','01–02','03–04','05–06','07–08','09–10','11–12'];
+  const indicator = document.getElementById('pageIndicator');
+
+  /* ── PAGE FLIP SOUND via Web Audio API ── */
+  function playFlipSound(forward) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const sr  = ctx.sampleRate;
+      // Short noise burst that sounds like flicking paper
+      const dur = 0.13;
+      const buf = ctx.createBuffer(1, sr * dur, sr);
+      const d   = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) {
+        // exponential decay of white noise
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2.2);
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+
+      // Band-pass: paper rustle lives around 1–3 kHz
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = forward ? 1800 : 1400;
+      bp.Q.value = 0.6;
+
+      // Slight second tap for realism
+      const bp2 = ctx.createBiquadFilter();
+      bp2.type = 'highshelf';
+      bp2.frequency.value = 3000;
+      bp2.gain.value = -6;
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.55, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+
+      src.connect(bp);
+      bp.connect(bp2);
+      bp2.connect(gain);
+      gain.connect(ctx.destination);
+      src.start();
+      setTimeout(() => ctx.close(), 600);
+    } catch(e) { /* AudioContext not supported */ }
+  }
+
+  function updateFlip(){
+    const total = pages.length;
+    pages.forEach((p,i) => {
+      if(i < flipped){
+        p.classList.add('flipped');
+        // Flipped pages go to the back; the most recently flipped is on top
+        p.style.zIndex = i + 1;
+      } else {
+        p.classList.remove('flipped');
+        // Unflipped pages stack from top: the next page to flip is highest
+        p.style.zIndex = total - i + total;
+      }
+    });
+    // Cover always needs to sit behind all unflipped pages but above flipped ones
+    cover.style.zIndex = total + 1;
+    indicator.textContent = pageLabels[flipped] || 'end';
+  }
+
+  /* ── Animate a page with the .flipping class during mid-turn ── */
+  function animateFlip(pageEl, cb) {
+    pageEl.classList.add('flipping');
+    // Remove flipping class halfway through (mid-flip visual peak)
+    setTimeout(() => { pageEl.classList.remove('flipping'); }, FLIP_DURATION * 0.5);
+    // Callback after full animation
+    setTimeout(cb, FLIP_DURATION);
+  }
+
+  function next(){
+    if(isAnimating) return;
+    if(flipped < totalPages){
+      playFlipSound(true);
+      isAnimating = true;
+      const pageEl = pages[flipped];
+      animateFlip(pageEl, () => { isAnimating = false; });
+      flipped++;
+      updateFlip();
+    } else {
+      // End-of-book wiggle
+      const last = pages[totalPages-1];
+      if(last){ last.style.transform='rotateY(-184deg)'; setTimeout(()=>{ last.style.transform=''; },220); }
+    }
+  }
+
+  function prev(){
+    if(isAnimating) return;
+    if(flipped > 0){
+      playFlipSound(false);
+      isAnimating = true;
+      const pageEl = pages[flipped - 1];
+      animateFlip(pageEl, () => { isAnimating = false; });
+      flipped--;
+      updateFlip();
+    } else {
+      if(cover){ cover.style.transform='rotateY(5deg)'; setTimeout(()=>{ cover.style.transform=''; },220); }
+    }
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', e => { e.stopPropagation(); next(); });
+  document.getElementById('prevBtn').addEventListener('click', e => { e.stopPropagation(); prev(); });
+
+  const book = document.getElementById('book');
+  book.addEventListener('click', e => {
+    if(e.target.closest('button')||e.target.closest('a')) return;
+    const r = book.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    if(x > r.width/2 + 40) next();
+    else if(x < r.width/2 - 40) prev();
+  });
+
+  window.addEventListener('keydown', e => {
+    if(e.key==='ArrowRight'){ e.preventDefault(); next(); }
+    if(e.key==='ArrowLeft'){ e.preventDefault(); prev(); }
+  });
+
+  // Swipe support
+  let touchStartX = 0;
+  book.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive:true});
+  book.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if(Math.abs(diff) > 40){ diff > 0 ? next() : prev(); }
+  }, {passive:true});
+
+  updateFlip();
+
+  // Theme
+  const themeBtn = document.getElementById('themeBtn');
+  const body = document.body;
+  if(localStorage.getItem('sunil-theme')==='dark') body.classList.add('dark');
+
+  themeBtn.addEventListener('click', () => {
+    body.classList.toggle('dark');
+    localStorage.setItem('sunil-theme', body.classList.contains('dark') ? 'dark' : 'light');
+  });
+})();
+</script>
 </body>
 </html>
