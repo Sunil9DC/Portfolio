@@ -563,6 +563,26 @@
       margin-top: 20px
     }
 
+    /* BhojFlow screenshots */
+    .thumb.shots {
+      height: auto;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 56px 20px 20px;
+      background: linear-gradient(135deg, #1a1306, #0b1228)
+    }
+
+    .thumb.shots img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #ffffff1f;
+      box-shadow: 0 14px 40px #0008
+    }
+
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -856,6 +876,10 @@
       .thumb {
         height: 280px
       }
+
+      .thumb.shots {
+        height: auto
+      }
     }
 
     @media(max-width:640px) {
@@ -897,6 +921,11 @@
 
       .thumb {
         height: 220px
+      }
+
+      .thumb.shots {
+        height: auto;
+        grid-template-columns: 1fr
       }
     }
     /* SDC EDITORIAL PRELOADER — Lime palette */
@@ -1310,6 +1339,30 @@
           </ul>
         </article>
 
+        <article class="media big reveal">
+          <div class="thumb shots">
+            <span class="mono-label">BhojFlow · Himalayan Bites</span>
+            <img src="assets/images/dashboard.jpg" alt="BhojFlow restaurant ERP dashboard showing revenue, active orders, tables occupied, QR ordering analytics and sales trend" loading="lazy">
+            <img src="img/bhojflow-login.png" alt="BhojFlow ERP secure sign-in portal for Himalayan Bites with role-based demo logins" loading="lazy">
+          </div>
+          <div class="media-info">
+            <h3>BhojFlow — Restaurant ERP<small>Himalayan Bites · POS, KDS &amp; QR ordering</small></h3>
+            <span class="yr">2026</span>
+          </div>
+          <p class="desc">Restaurant management system covering real-time table and floor management, a kitchen
+            display system with live queues, POS billing with VAT and financial reports, QR digital menu ordering,
+            reservations, inventory and role-based staff access.</p>
+          <a class="go" href="https://restaurant.sunildc.com.np" target="_blank" rel="noopener">Visit restaurant.sunildc.com.np ↗</a>
+          <ul class="tags">
+            <li>Restaurant ERP</li>
+            <li>POS Billing</li>
+            <li>Kitchen Display</li>
+            <li>QR Menu</li>
+            <li>Inventory</li>
+            <li>Role-based Access</li>
+          </ul>
+        </article>
+
         <article class="media reveal">
           <div class="thumb art-hms">
             <span class="mono-label">Hospital Management System</span>
@@ -1694,4 +1747,4 @@
   </script>
 </body>
 
-</html>
+</html>f
